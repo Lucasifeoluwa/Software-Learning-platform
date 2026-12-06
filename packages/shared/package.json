@@ -1,0 +1,17 @@
+{
+  "name": "@software-learning/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo shared lint pending",
+    "test": "node --test --test-reporter=spec \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

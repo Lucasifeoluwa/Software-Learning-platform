@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-02T12:00:00.000Z",
+  "title": "Design System: Software Learning Platform",
+  "extensions": {
+    "colorMeta": {
+      "normative": { "role": "primary", "displayName": "Normative Ultramarine", "canonical": "#1d3fae", "tonalRamp": ["#0b1a4a", "#142e85", "#1d3fae", "#3d5cc7", "#6f86d8", "#b9c7f0", "#dbe3f8", "#eef2fc"] },
+      "nonconform": { "role": "secondary", "displayName": "Correction Vermilion", "canonical": "#b8321b", "tonalRamp": ["#4a140a", "#7d2313", "#b8321b", "#d0573f", "#e08a77", "#efc3b9", "#f6dcd5", "#fcf0ed"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#15171c", "tonalRamp": ["#15171c", "#3c414b", "#5c6370", "#8a909b", "#c3c8d1", "#e1e4ea", "#eceef3", "#f5f6f9"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page and section titles, condensed heavy Archivo." },
+      "headline": { "displayName": "Clause headline", "purpose": "Clause headings beside their mono number." },
+      "body": { "displayName": "Reading", "purpose": "All running text, Source Serif 4 at the 46rem measure." },
+      "number": { "displayName": "Section number", "purpose": "§, clause, part and question numbers in JetBrains Mono ultramarine." }
+    },
+    "shadows": [
+      { "name": "focus-halo", "value": "0 0 0 3px #eef2fc", "purpose": "Focus on the code editor, inputs and notes field, paired with an ultramarine border." },
+      { "name": "panel-edge", "value": "-18px 0 40px -24px rgba(21, 23, 28, 0.28)", "purpose": "Separates the notes panel from the page." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions." },
+      { "name": "conformance-stamp", "value": "clip-path inset(0 100% 0 0) to inset(0) over 620ms", "purpose": "The passed stamp wipes in; the system's single authored moment." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "720px" },
+      { "name": "single-column", "value": "1080px" },
+      { "name": "notes-beside", "value": "1180px" },
+      { "name": "four-column-lesson", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "action-primary",
+      "description": "The way forward on a page: continue, run the compiler, submit answers.",
+      "html": "<button class=\"ds-action-primary\">Continue at <span class=\"ds-num\">§3.2</span> Loops <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 8h11M9.5 4l4 4-4 4\"/></svg></button>",
+      "css": ".ds-action-primary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 0; background: #1d3fae; color: #fff; font: 650 15px/1.2 Archivo, Arial, sans-serif; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-action-primary:hover { background: #142e85; } .ds-action-primary svg { transition: transform 200ms cubic-bezier(0.16,1,0.3,1); } .ds-action-primary:hover svg { transform: translateX(3px); } .ds-action-primary:focus-visible { outline: 2px solid #1d3fae; outline-offset: 2px; } .ds-num { font-family: 'JetBrains Mono', Consolas, monospace; font-weight: 600; }"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "action-secondary",
+      "description": "Alternatives beside the primary action.",
+      "html": "<button class=\"ds-action-secondary\">Full contents</button>",
+      "css": ".ds-action-secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #c3c8d1; border-radius: 0; background: #fff; color: #15171c; font: 650 15px/1.2 Archivo, Arial, sans-serif; transition: border-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-action-secondary:hover { border-color: #15171c; } .ds-action-secondary:focus-visible { outline: 2px solid #1d3fae; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Sign-in and form fields.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font: 650 14px Archivo, Arial, sans-serif; color: #15171c; } .ds-field input { min-height: 46px; padding: 0 14px; border: 1px solid #c3c8d1; border-radius: 0; background: #fff; font: 500 16px Archivo, Arial, sans-serif; caret-color: #1d3fae; } .ds-field input:focus { outline: none; border-color: #1d3fae; box-shadow: 0 0 0 3px #eef2fc; }"
+    },
+    {
+      "name": "Masthead Link",
+      "kind": "nav",
+      "description": "Section links in the masthead; the current page is ultramarine with an underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Learn</a><a href=\"#\" aria-current=\"page\">Dashboard</a><a href=\"#\">Review</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; border-bottom: 1px solid #e1e4ea; } .ds-nav a { position: relative; padding: 8px 10px 12px; color: #3c414b; font: 600 14px Archivo, Arial, sans-serif; text-decoration: none; } .ds-nav a:hover { color: #15171c; } .ds-nav a[aria-current=page] { color: #1d3fae; } .ds-nav a[aria-current=page]::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; background: #1d3fae; }"
+    },
+    {
+      "name": "Conformance Stamp",
+      "kind": "custom",
+      "refersTo": "conformance-stamp",
+      "description": "Shown when the compiler accepts a compiler test.",
+      "html": "<p class=\"ds-stamp\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"M5.4 8.2 7.2 10l3.5-4\"/></svg><span><strong>Passed.</strong> tsc --strict reports 0 errors.</span></p>",
+      "css": ".ds-stamp { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 16px; border: 1px solid #1d3fae; background: #1d3fae; color: #fff; font: 15px Archivo, Arial, sans-serif; animation: ds-stamp-in 620ms cubic-bezier(0.16,1,0.3,1) both; } .ds-stamp strong { font-weight: 800; } @keyframes ds-stamp-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }"
+    },
+    {
+      "name": "Section Entry",
+      "kind": "custom",
+      "description": "A numbered section in a chapter list, with its mark, title, summary and meta.",
+      "html": "<a class=\"ds-entry\" href=\"#\"><span class=\"ds-entry-num\">§3.2</span><span class=\"ds-entry-body\"><strong>Loops without confusion</strong><span>for, while and for...of, and when each one reads best.</span></span><span class=\"ds-entry-meta\">16 min · 120 XP</span></a>",
+      "css": ".ds-entry { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 16px; padding: 22px 4px; border-top: 1px solid #15171c; border-bottom: 1px solid #e1e4ea; color: #15171c; text-decoration: none; transition: background-color 160ms; } .ds-entry:hover { background: #f5f6f9; } .ds-entry-num { color: #1d3fae; font: 600 1.05rem 'JetBrains Mono', Consolas, monospace; } .ds-entry-body { display: grid; gap: 6px; } .ds-entry-body strong { font: 750 1.35rem/1.2 Archivo, Arial, sans-serif; letter-spacing: -0.015em; } .ds-entry-body span { color: #3c414b; font: 1.02rem/1.5 'Source Serif 4', Georgia, serif; } .ds-entry-meta { color: #5c6370; font: 550 13.5px Archivo, Arial, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Specification",
+    "overview": "The curriculum is set like a language standard in the W3C and ECMA tradition. Tracks are Parts, modules are numbered chapters, lessons are sections, and a lesson's blocks are numbered clauses with a deep link on each number. A section's compiler test is its conformance test: when the real compiler accepts the learner's code, the page stamps it. The frame carries the world; the reading column stays calm.",
+    "keyCharacteristics": [
+      "White ground, near-black ink, hairline rules, square corners.",
+      "One normative ultramarine for numbers, links, marks and the primary action; vermilion only for errors and misses.",
+      "Steep type scale: condensed heavy Archivo titles over a Source Serif reading column, JetBrains Mono for numbers and code.",
+      "Every section, clause and question is numbered, and the number is a link.",
+      "Progress is shown as marks (open, half, complete, flag), not colored chips."
+    ],
+    "rules": [
+      { "name": "The One Ink Rule", "body": "Ultramarine is the only accent; anything that is not a number, a link, a mark, a state or the primary action stays neutral.", "section": "colors" },
+      { "name": "The Vermilion Means Wrong Rule", "body": "Vermilion appears only where something failed. A page with nothing wrong on it has no vermilion.", "section": "colors" },
+      { "name": "The Serif Reads, the Grotesk Speaks Rule", "body": "Running text is always Source Serif; titles, controls and data are always Archivo; mono is only for numbers and code.", "section": "typography" },
+      { "name": "The Numbers Carry Meaning Rule", "body": "A number appears only when its sequence tells the reader something, and every section number is set in mono ultramarine.", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "Structure is drawn with 1px rules. A full-ink rule marks the start of a list, table or section; the light rule separates its rows.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do number sections, clauses and questions from curriculum order, and make every number a link.",
+      "Do keep running text in Source Serif at the 46rem measure, even when the page is full width.",
+      "Do show state with the section marks and the status rail, using ultramarine for progress and vermilion only for failure.",
+      "Do theme browser surfaces: normative-wash selection, ultramarine caret and 2px focus ring, thin rule-strong scrollbars, tabular figures in data.",
+      "Do keep motion to the conformance stamp and short state transitions, and honor reduced motion."
+    ],
+    "donts": [
+      "Don't put a small label or eyebrow above a heading; the title and its number carry the hierarchy.",
+      "Don't use cards, tiles or big-number metric blocks; use rules, tables, contents and sentences.",
+      "Don't introduce a second accent color or a dark theme; the white ground with dark text is a binding product commitment.",
+      "Don't use emoji or Unicode glyphs as icons; extend the authored SVG set.",
+      "Don't center the page in a max-width container; limit the reading column, not the page."
+    ]
+  }
+}
