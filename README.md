@@ -110,6 +110,28 @@ How it works:
 - A lesson counts as complete once its quiz is passed **and** every challenge in it is solved. The rule lives in `summarizeLearner` in `packages/shared`, so the browser and the API compute XP and completion the same way.
 - `pnpm --filter @software-learning/learning-content verify:challenges` proves that every starter fails and every reference solution passes. Run it after editing any challenge.
 
+## Socratic Tutor
+
+`/tutor` checks that a lesson stuck. It teaches by asking. Every question is written in advance and has one objective answer, so levels never depend on a model. The method is adapted from Jane Street's MIT-licensed [socratic-tutor skill](https://github.com/janestreet/agent_skills).
+
+- **Placement**: 3-4 questions (a binary search over the chapters) find where to start.
+- **One question at a time**: a miss gets a narrower question and a second try, not the answer. The answer is explained after a second miss, or on "Just tell me".
+- **Typed recall and defence**: each chapter has a warm-up, an apply-it question, one typed from memory, and an edge case whose answer has to be defended.
+- **Levels 0-5**, worked out from the evidence rather than stored. Only first-try answers count. Level 4 needs three, one of them typed; level 5 also needs the edge case, a review passed on a later day, and the chapter's compiler tests.
+- **Spaced review** after 1, 3, 7 and 21 days. Failing one lowers the level.
+- **Final assessment**: one question per chapter, all right, plus the track's final compiler test.
+
+Tutor levels are separate from XP and lesson completion.
+
+**Optional AI feedback.** After a question you can explain it in your own words, and a model on [Groq's](https://console.groq.com) free plan looks for gaps. It never changes a level. Set `GROQ_API_KEY` and `TUTOR_AI_PASSCODE` on the web app (see `apps/web/.env.example`). Without both, the panel stays hidden. Explanations are sent to Groq, so keep private details out of them.
+
+Where things live:
+
+- rules: `packages/shared/src/tutor.ts`
+- questions: `packages/learning-content/src/tutor` (never reuse a question's letter for a different question, because saved levels point at it)
+- screens: `apps/web/src/components/tutor`
+- sync: `GET`/`POST /api/tutor`, stored in the `TutorProgress` table. Run `prisma migrate deploy` before using it. Until then levels stay in the browser, and "Save state" moves them between devices.
+
 ## Core Learning Unit
 
 Every learning unit should follow the same basic structure so the platform stays predictable.

@@ -23,7 +23,8 @@ export default function HomePage() {
           <p>
             Three parts, read in order. Every section ends with a test the real TypeScript compiler has to accept and a
             set of review questions. A section is complete only when both pass, and the questions you miss come back in
-            review until you get them right twice in a row.
+            review until you get them right twice in a row. The tutor then checks that it stuck: one question at a time, with
+            no answer given away.
           </p>
           <dl className="cover-facts">
             <div>
@@ -47,6 +48,9 @@ export default function HomePage() {
             <ContinueLink />
             <Link className="action-secondary" href="/learn">
               Full contents
+            </Link>
+            <Link className="action-secondary" href="/tutor">
+              Study with the tutor
             </Link>
           </div>
         </div>

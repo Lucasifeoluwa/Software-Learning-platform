@@ -9,6 +9,7 @@ import type {
   QuizAttemptRecord,
   ReviewAnswer,
   ReviewItem,
+  TutorState,
 } from "@software-learning/shared";
 import { API_BASE_URL, LOCAL_ONLY } from "@/lib/api-config";
 import { authHeaders, getToken } from "@/lib/auth";
@@ -65,6 +66,16 @@ export function syncChallengeSolve(record: ChallengeRecord): Promise<SaveChallen
 /** Send quiz/review answers to be graded and applied to the account's review queue. */
 export function syncReviewAnswers(answers: ReviewAnswer[]): Promise<RecordAnswersResponse | null> {
   return authedJson<RecordAnswersResponse>("/review/answers", { body: { answers } });
+}
+
+/** The account's tutor levels, unvalidated: parse before use. */
+export function fetchTutorState(): Promise<unknown> {
+  return authedJson<unknown>("/tutor");
+}
+
+/** Merge this browser's tutor levels into the account; returns the merged state, unvalidated. */
+export function importTutorState(state: TutorState): Promise<unknown> {
+  return authedJson<unknown>("/tutor", { body: state });
 }
 
 export async function syncLessonProgress(record: LessonProgressRecord): Promise<SaveProgressResponse | null> {

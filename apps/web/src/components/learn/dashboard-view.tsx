@@ -7,6 +7,7 @@ import { courseTracks, getLessonCatalog } from "@software-learning/learning-cont
 import { ContinueLink } from "@/components/learn/continue-link";
 import { DocHeader } from "@/components/learn/doc-header";
 import { SectionMark } from "@/components/learn/section-mark";
+import { TutorTracks } from "@/components/tutor/tutor-tracks";
 import { allSections, partNumeral, sectionsInTrack } from "@/lib/numbering";
 import { getReviewItems, REVIEW_EVENT } from "@/lib/review-progress";
 import { useLearnerState } from "@/lib/use-learner-state";
@@ -107,6 +108,15 @@ export function DashboardView() {
             })}
           </tbody>
         </table>
+      </section>
+
+      <section aria-labelledby="mastery" className="doc-section">
+        <h2 className="section-heading" id="mastery">
+          What the tutor has seen you do
+        </h2>
+        <div className="table-scroll">
+          <TutorTracks />
+        </div>
       </section>
 
       {upcoming.length > 0 ? (

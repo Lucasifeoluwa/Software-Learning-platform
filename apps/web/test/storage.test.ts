@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
+import { emptyTutorState, recordCheck } from "@software-learning/shared";
+import { getTutorSkills } from "@software-learning/learning-content";
 
 /** Just enough of `window` for the browser-storage modules: localStorage + events. */
 class MemoryStorage {
@@ -25,6 +27,7 @@ const fakeWindow = Object.assign(new EventTarget(), { localStorage: storage });
 const challenges = await import("../src/lib/challenge-progress.ts");
 const review = await import("../src/lib/review-progress.ts");
 const notes = await import("../src/lib/notes.ts");
+const tutor = await import("../src/lib/tutor-progress.ts");
 
 const LESSON = "typescript:foundations:loops";
 const CHALLENGE = challenges.toChallengeId(LESSON, "challenge");
@@ -123,5 +126,26 @@ describe("module notes", () => {
     notes.saveNote(key, "something");
     notes.saveNote(key, "   ");
     assert.deepEqual(notes.getAllNotes(), {});
+  });
+});
+
+describe("tutor saves", () => {
+  const question = getTutorSkills("typescript")[0]!.questions[0]!;
+
+  it("stores levels, exports them as text and merges them back", () => {
+    tutor.writeTutorState(recordCheck(emptyTutorState(), question.id, true, new Date()));
+    const save = tutor.exportTutorSave(tutor.getTutorState());
+
+    storage.clear();
+    assert.deepEqual(tutor.getTutorState(), emptyTutorState());
+    assert.equal(tutor.importTutorSave(`  ${save}\n`), true);
+    assert.equal(tutor.getTutorState().cards[question.id]?.streak, 1);
+  });
+
+  it("refuses text that isn't a save and survives damaged storage", () => {
+    assert.equal(tutor.importTutorSave("hello"), false);
+    assert.equal(tutor.importTutorSave("SLP-TUTOR-1 {broken"), false);
+    storage.setItem("software-learning:tutor", "{broken");
+    assert.deepEqual(tutor.getTutorState(), emptyTutorState());
   });
 });

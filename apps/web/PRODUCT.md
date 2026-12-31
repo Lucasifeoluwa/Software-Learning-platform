@@ -22,7 +22,8 @@ An interactive learning platform that takes a learner from TypeScript fundamenta
 ## Operating Context
 
 - Learning unit: Track → Module → Lesson. A lesson is concept/code/visual blocks, a "make it compile" type challenge (real strict TypeScript in a browser worker), and a quiz. Next.js and NestJS challenges declare trimmed framework APIs in a prelude.
-- Routes: home, learn (tracks), track, module, lesson, dashboard, progress, review, achievements, projects, notes, sign-in.
+- Tutor (`/tutor`): placement, one question at a time, levels 0-5 per chapter, spaced review, final assessment. Fixed questions decide every level. Optional AI feedback on the learner's own explanations (Groq's free plan) never does. Its levels are separate from XP and completion.
+- Routes: home, tutor, learn (tracks), track, module, lesson, dashboard, progress, review, achievements, projects, notes, sign-in.
 - Per-module notes in a right-hand side panel on module and lesson pages, downloadable as .txt / Word, with all notes exportable as one PDF.
 - Works signed out (browser storage) and signed in (NestJS API + Postgres); sign-in merges browser progress into the account.
 

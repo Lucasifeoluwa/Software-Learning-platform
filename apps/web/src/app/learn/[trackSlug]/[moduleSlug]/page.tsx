@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { TrackSlug } from "@software-learning/shared";
-import { getModule, getTrack } from "@software-learning/learning-content";
+import { getModule, getTrack, getTutorSkills } from "@software-learning/learning-content";
 import { DocHeader } from "@/components/learn/doc-header";
 import { NotesPanel } from "@/components/learn/notes-panel";
 import { CompletedCount, SectionMark } from "@/components/learn/section-mark";
@@ -22,11 +22,19 @@ export default async function ModulePage({
 
   const sections = sectionsInModule(track.slug, learningModule.slug);
   const chapter = chapterNumber(track.slug, learningModule.slug);
+  const tutored = getTutorSkills(track.slug).some((skill) => skill.moduleSlug === learningModule.slug);
   const minutes = sections.reduce((sum, entry) => sum + entry.lesson.durationMinutes, 0);
 
   return (
     <main className="sheet">
       <DocHeader
+        actions={
+          tutored ? (
+            <Link className="action-secondary" href={`/tutor/${track.slug}?chapter=${learningModule.slug}`}>
+              Get tutored on this chapter
+            </Link>
+          ) : null
+        }
         designation={`Chapter ${chapter}`}
         lede={<p>{learningModule.summary}</p>}
         meta={

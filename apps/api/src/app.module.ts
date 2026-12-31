@@ -12,6 +12,7 @@ import { CoursesModule } from "./courses/courses.module";
 import { PrismaModule } from "./prisma/prisma.module";
 import { ProgressModule } from "./progress/progress.module";
 import { ReviewModule } from "./review/review.module";
+import { TutorModule } from "./tutor/tutor.module";
 import { UsersModule } from "./users/users.module";
 
 @Module({
@@ -30,6 +31,7 @@ import { UsersModule } from "./users/users.module";
     AchievementsModule,
     ChallengesModule,
     ReviewModule,
+    TutorModule,
   ]
 })
 export class AppModule {}
