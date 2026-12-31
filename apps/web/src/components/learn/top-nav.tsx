@@ -6,6 +6,7 @@ import { AuthNav } from "@/components/learn/auth-nav";
 
 const LINKS = [
   { href: "/learn", label: "Learn" },
+  { href: "/tutor", label: "Tutor" },
   { href: "/dashboard", label: "Dashboard" },
   { href: "/progress", label: "Progress" },
   { href: "/review", label: "Review" },

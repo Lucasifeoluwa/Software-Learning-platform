@@ -2,13 +2,14 @@ import "reflect-metadata";
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 import { BadRequestException } from "@nestjs/common";
-import { flattenLessons, getLessonCatalog } from "@software-learning/learning-content";
-import { awardXp, challengeXp, gradeQuiz, REVIEW_CLEAR_STREAK, toQuestionKey } from "@software-learning/shared";
+import { flattenLessons, getLessonCatalog, getTutorSkills } from "@software-learning/learning-content";
+import { awardXp, challengeXp, emptyTutorState, gradeQuiz, recordCheck, REVIEW_CLEAR_STREAK, toQuestionKey } from "@software-learning/shared";
 import { AchievementsService } from "../src/achievements/achievements.service";
 import { ChallengesService } from "../src/challenges/challenges.service";
 import { ContentService } from "../src/content/content.service";
 import { ProgressService } from "../src/progress/progress.service";
 import { ReviewService } from "../src/review/review.service";
+import { TutorService } from "../src/tutor/tutor.service";
 import { createFakePrisma } from "./fake-prisma";
 
 const USER = "user-1";
@@ -183,5 +184,31 @@ describe("ProgressService.importSnapshot", () => {
       BadRequestException,
     );
     assert.equal(ctx.fake.lessonProgress.rows.length, 0);
+  });
+});
+
+describe("TutorService", () => {
+  const [first, second] = getTutorSkills("typescript")[0]!.questions;
+
+  it("merges uploads from two devices and keeps learners apart", async () => {
+    const tutor = new TutorService(createFakePrisma().prisma);
+    const now = new Date();
+
+    await tutor.merge(USER, recordCheck(emptyTutorState(), first!.id, true, now));
+    const merged = await tutor.merge(USER, recordCheck(emptyTutorState(), second!.id, false, now));
+
+    assert.equal(merged.cards[first!.id]?.streak, 1);
+    assert.equal(merged.cards[second!.id]?.misses, 1);
+    assert.deepEqual(await tutor.find(USER), merged);
+    assert.deepEqual(await tutor.find("user-2"), emptyTutorState());
+  });
+
+  it("rejects anything that isn't tutor state and drops unknown questions", async () => {
+    const tutor = new TutorService(createFakePrisma().prisma);
+
+    await assert.rejects(tutor.merge(USER, { cards: [] }), BadRequestException);
+
+    const upload = recordCheck(emptyTutorState(), "typescript/nope/a", true, new Date());
+    assert.deepEqual((await tutor.merge(USER, upload)).cards, {});
   });
 });

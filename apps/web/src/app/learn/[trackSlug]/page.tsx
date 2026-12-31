@@ -26,7 +26,14 @@ export default async function TrackPage({ params }: { params: Promise<{ trackSlu
   return (
     <main className="sheet">
       <DocHeader
-        actions={<ContinueLink trackSlug={track.slug} />}
+        actions={
+          <>
+            <ContinueLink trackSlug={track.slug} />
+            <Link className="action-secondary" href={`/tutor/${track.slug}`}>
+              Study with the tutor
+            </Link>
+          </>
+        }
         designation={`Part ${trackPart(track.slug)}`}
         lede={<p>{track.summary}</p>}
         meta={

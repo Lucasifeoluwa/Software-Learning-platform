@@ -8,6 +8,7 @@ import { getSolvedChallenges, replaceSolvedChallenges } from "@/lib/challenge-pr
 import { getAllProgress, replaceAllProgress } from "@/lib/local-progress";
 import { fetchSnapshot, importSnapshot } from "@/lib/progress-api";
 import { getReviewItems, replaceReviewItems } from "@/lib/review-progress";
+import { syncTutorState } from "@/lib/tutor-sync";
 
 /**
  * Which account this browser's stored progress belongs to. Absent means it was
@@ -91,6 +92,8 @@ async function runSync(): Promise<AccountSyncResult> {
 
   adopt(response, ownsLocal);
   writeOwner(user.id);
+  // Separate call: an API without the tutor endpoint still syncs everything else.
+  await syncTutorState(ownsLocal);
   return "synced";
 }
 

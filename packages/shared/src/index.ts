@@ -615,3 +615,9 @@ export interface ProjectPath {
   level: "Application" | "Full-stack";
   steps: ProjectStep[];
 }
+
+/* ------------------------------------------------------------------ */
+/* Socratic tutor                                                      */
+/* ------------------------------------------------------------------ */
+
+export * from "./tutor.ts";

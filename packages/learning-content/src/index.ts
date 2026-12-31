@@ -7,12 +7,14 @@ import type {
   ProjectPath,
   QuizQuestion,
   TrackSlug,
+  TutorSkill,
 } from "@software-learning/shared";
 import { challengeXp, parseQuestionKey, toChallengeId, toLessonId } from "@software-learning/shared";
 import { code } from "./code.ts";
 import { dockerLessons } from "./docker-lessons.ts";
 import { cachingLesson, deployment, fetchingAndStreaming, layoutsAndSpecialFiles, metadataAndAssets, nextjsFinal, routeHandlersAndProxy, serverActions, serverSideAuth } from "./nextjs-lessons.ts";
 import { dtosAndValidation, jwtAuth, nestjsFinal, prismaInNest, productionLesson, requestLifecycle, testingLesson, typedConfiguration } from "./nestjs-lessons.ts";
+import { buildSkills } from "./tutor/index.ts";
 import { typescriptMasteryModules } from "./typescript-lessons.ts";
 
 /* ------------------------------------------------------------------ */
@@ -1270,6 +1272,28 @@ export function totalCurriculumXp(): number {
     (sum, entry) => sum + entry.xp + entry.challengeIds.length * challengeXp(entry.xp, entry.challengeIds.length),
     0,
   );
+}
+
+/* ------------------------------------------------------------------ */
+/* Socratic tutor                                                      */
+/* ------------------------------------------------------------------ */
+
+const skillsCache = new Map<TrackSlug, TutorSkill[]>();
+
+/** One skill per chapter, in teaching order. The final chapter is the assessment, not a skill. */
+export function getTutorSkills(trackSlug: TrackSlug): TutorSkill[] {
+  let skills = skillsCache.get(trackSlug);
+
+  if (!skills) {
+    skills = buildSkills(trackSlug, getTrack(trackSlug)?.modules ?? []);
+    skillsCache.set(trackSlug, skills);
+  }
+
+  return skills;
+}
+
+export function getAllTutorSkills(): TutorSkill[] {
+  return courseTracks.flatMap((track) => getTutorSkills(track.slug));
 }
 
 /* ------------------------------------------------------------------ */

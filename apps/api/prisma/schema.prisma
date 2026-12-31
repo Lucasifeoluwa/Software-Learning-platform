@@ -96,3 +96,9 @@ model ReviewItem {
   @@unique([learnerId, questionKey])
   @@index([learnerId])
 }
+
+model TutorProgress {
+  learnerId String   @id
+  data      Json
+  updatedAt DateTime @updatedAt
+}

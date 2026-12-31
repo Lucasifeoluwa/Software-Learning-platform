@@ -71,6 +71,7 @@ export function createFakePrisma() {
     lessonProgress: new Table(now),
     quizAttempt: new Table(now),
     reviewItem: new Table(() => ({ lastSeenAt: new Date() })),
+    tutorProgress: new Table(now),
     xPEvent: new Table(now),
   };
 
